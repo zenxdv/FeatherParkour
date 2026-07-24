@@ -1,0 +1,42 @@
+name: FeatherParkour
+version: '${version}'
+main: dev.featherparkour.FeatherParkourPlugin
+api-version: '26.1'
+description: Lightweight parkour plugin for modern Paper servers.
+authors:
+  - Ralph Turner
+prefix: FeatherParkour
+permissions:
+  featherparkour.use:
+    description: Allows players to use FeatherParkour courses.
+    default: true
+  featherparkour.admin:
+    description: Allows course and leaderboard administration.
+    default: op
+    children:
+      featherparkour.reload: true
+      featherparkour.notify: true
+      featherparkour.admin.hologram: true
+  featherparkour.reload:
+    description: Allows safe configuration reloads.
+    default: op
+  featherparkour.notify:
+    description: Receives parkour integrity notifications.
+    default: op
+  featherparkour.admin.hologram:
+    description: Allows hologram diagnostics and rebuilds.
+    default: op
+dependencies:
+  server:
+    FancyHolograms:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    DecentHolograms:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true

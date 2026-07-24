@@ -1,0 +1,96 @@
+plugins {
+    id 'java-library'
+    id 'checkstyle'
+    id 'maven-publish'
+}
+
+group = 'dev.featherparkour'
+version = '1.0.0'
+
+def paperApiVersion = '26.1.2.build.74-stable'
+
+def targetJavaVersion = 25
+def pluginVersion = version.toString()
+def pluginName = rootProject.name
+def buildUser = System.getProperty('user.name', 'unknown')
+def buildJdkVersion = System.getProperty('java.version', 'unknown')
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+    maven {
+        name = 'placeholderapi'
+        url = 'https://repo.helpch.at/releases/'
+    }
+}
+
+dependencies {
+    compileOnly "io.papermc.paper:paper-api:${paperApiVersion}"
+    compileOnly 'me.clip:placeholderapi:2.12.2'
+
+    testImplementation platform('org.junit:junit-bom:5.14.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly 'org.xerial:sqlite-jdbc:3.53.2.0'
+    testRuntimeOnly 'org.slf4j:slf4j-nop:2.0.17'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+    withSourcesJar()
+    withJavadocJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = targetJavaVersion
+    options.compilerArgs += ['-Xlint:all', '-Werror']
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+tasks.processResources {
+    filteringCharset = 'UTF-8'
+    inputs.property('pluginVersion', pluginVersion)
+    filesMatching('paper-plugin.yml') {
+        expand(version: pluginVersion)
+    }
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+checkstyle {
+    toolVersion = '10.26.1'
+    configFile = file('config/checkstyle/checkstyle.xml')
+    maxWarnings = 0
+}
+
+tasks.jar {
+    archiveBaseName = 'FeatherParkour'
+    manifest {
+        attributes(
+            'Implementation-Title': pluginName,
+            'Implementation-Version': pluginVersion,
+            'Built-By': buildUser,
+            'Build-Jdk': buildJdkVersion
+        )
+    }
+}
+
+publishing {
+    publications {
+        create('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+}

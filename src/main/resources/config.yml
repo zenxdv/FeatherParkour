@@ -1,0 +1,114 @@
+# FeatherParkour v1.0 configuration
+# Lightweight parkour for modern Paper servers.
+
+leaderboard:
+  # Number of entries shown by /parkour top and leaderboard holograms.
+  size: 10
+  hologram:
+    enabled: true
+    title: '<gradient:#78d8ff:#b5f3ff><bold>✦ <course> ✦</bold></gradient>'
+    entry: '<gray><rank>.</gray> <white><player></white> <aqua><time></aqua>'
+    empty: '<dark_gray>No times recorded yet.</dark_gray>'
+    text-shadow: true
+    see-through: false
+
+fail:
+  # New courses initially fail this many blocks below the administrator.
+  # Change the exact course value with /parkour setting <course> fail-height <y>.
+  default-offset: 10.0
+  recovery-enabled: true
+  reset-timer: false
+  behavior: latest-checkpoint
+
+teleport:
+  # false removes fall velocity during recovery; true restores the previous velocity.
+  preserve-velocity: false
+
+checkpoint:
+  particles:
+    enabled: true
+    type: minecraft:happy_villager
+    count: 8
+  sound:
+    enabled: true
+    type: minecraft:block.note_block.pling
+    volume: 0.7
+    pitch: 1.5
+
+cosmetics:
+  hud:
+    enabled: true
+    # One shared task exists only while at least one run is active.
+    update-interval-ticks: 2
+    clear-on-end: true
+    action-bar: '<aqua><bold><course></bold></aqua> <dark_gray>•</dark_gray> <white><time></white> <dark_gray>•</dark_gray> <gray>PB <white><best></white></gray> <dark_gray>•</dark_gray> <gray>CP <white><checkpoint>/<checkpoints></white></gray>'
+  start:
+    enabled: true
+    sound:
+      enabled: true
+      type: minecraft:block.note_block.chime
+      volume: 0.8
+      pitch: 1.25
+    particles:
+      enabled: true
+      type: minecraft:cloud
+      count: 10
+    title:
+      enabled: true
+      title: '<aqua><bold>GO!</bold></aqua>'
+      subtitle: '<gray><course></gray>'
+      fade-in: 2
+      stay: 15
+      fade-out: 5
+  finish:
+    enabled: true
+    sound:
+      enabled: true
+      type: minecraft:ui.toast.challenge_complete
+      volume: 0.8
+      pitch: 1.0
+    particles:
+      enabled: true
+      type: minecraft:firework
+      count: 18
+    title:
+      enabled: true
+      title: '<green><bold>FINISH!</bold></green>'
+      subtitle: '<white><time></white>'
+      fade-in: 3
+      stay: 30
+      fade-out: 10
+  fail:
+    enabled: true
+    sound:
+      enabled: true
+      type: minecraft:block.note_block.bass
+      volume: 0.7
+      pitch: 0.8
+    particles:
+      enabled: true
+      type: minecraft:smoke
+      count: 10
+    title:
+      enabled: false
+      title: '<red><bold>FAILED</bold></red>'
+      subtitle: '<gray>Try again</gray>'
+      fade-in: 2
+      stay: 15
+      fade-out: 5
+
+integrity:
+  # Only active attempts are inspected. Actions are never cancelled globally.
+  enabled: true
+  cancel-creative-or-spectator: true
+  cancel-flight: true
+  cancel-external-teleport: true
+  cancel-vehicle: true
+  cancel-elytra: true
+  # Per-movement-event threshold. Keep this conservative to avoid false positives.
+  maximum-move-distance: 12.0
+  movement-strikes: 2
+  notify-staff: true
+
+formatting:
+  time: '<minutes>:<seconds>.<milliseconds>'
