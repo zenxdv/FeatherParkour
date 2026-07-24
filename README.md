@@ -1,8 +1,8 @@
 # FeatherParkour
 
-**Lightweight parkour for modern Paper servers.**
+**Lightweight parkour plugin for modern Paper servers.**
 
-FeatherParkour is a production-oriented, survival-safe parkour plugin for SMP servers. Players can step onto a registered pressure plate, complete a course with their normal inventory and player state, and compete for persistent personal bests without entering a separate minigame mode.
+FeatherParkour is a production-oriented, survival-safe parkour plugin originally made for my private smp. Players can step onto a registered pressure plate, complete a course with their normal inventory and player state, and compete for persistent personal bests without entering a separate minigame mode.
 
 ## Release status
 
@@ -11,7 +11,7 @@ This repository contains the **FeatherParkour 1.0.0 initial public release**.
 Core features:
 
 - Native Paper plugin descriptor and Paper lifecycle Brigadier commands
-- Paper 26.1.2+ and Java 25 only
+- Paper 26.1+ and Java 25 only
 - Unlimited courses and ordered checkpoints
 - Exact registered-block triggers that do not cancel vanilla pressure-plate behavior
 - Monotonic run timing based on `System.nanoTime()`
@@ -41,7 +41,7 @@ An integrity violation invalidates only the active ranked attempt. It does not c
 
 ## Requirements
 
-- Paper 26.1.2 or newer
+- Paper 26.1 or newer
 - Java 25
 
 Optional integrations:
